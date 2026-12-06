@@ -166,6 +166,20 @@ jobs:
             mv "/tmp/$file" "_site/preview/$file"
           done
           sed -e 's#v0.1.css?fp=fp9#v0.1-v02.css?fp=v02r2#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r2.mjs?fp=v02r2#' -e 's#v0.2.css?fp=fp9#v0.2-r2.css?fp=v02r2#' -e 's#data.js?fp=fp9#data-v0.2-r2.js?fp=v02r2#' -e 's#v0.2.mjs?fp=fp9#v0.2-r2.mjs?fp=v02r2#' -e 's#taxonomy.json#taxonomy-v02-r2.json#g' v02/v0.2.html > _site/preview/v0.2-r2.html
+          # Publish a cache-busted r3 copy; immutable r2 URLs may still be cached by mobile browsers.
+          for file in _site/preview/*r2*; do
+            base="$(basename "$file")"
+            target="_site/preview/${base//r2/r3}"
+            case "$file" in
+              *.html|*.css|*.mjs) sed 's/r2/r3/g' "$file" > "$target" ;;
+              *) cp "$file" "$target" ;;
+            esac
+          done
+          test -s _site/preview/v0.2-r3.html
+          test -s _site/preview/v0.2-r3.mjs
+          test -s _site/preview/v0.2-store-r3.mjs
+          grep -q 'v0.2-passport-r3.mjs' _site/preview/v0.2-store-r3.mjs
+          ! grep -q 'from "./v0.2-passport.mjs"' _site/preview/v0.2-store-r3.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
