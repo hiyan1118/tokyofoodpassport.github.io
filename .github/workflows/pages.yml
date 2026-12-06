@@ -1,4 +1,4 @@
-name: Test and publish Tokyo Food Passport preview r19
+name: Test and publish Tokyo Food Passport preview r20
 
 on:
   push:
@@ -88,12 +88,12 @@ jobs:
             curl --fail --silent --show-error "$base/$file" -o "/tmp/live-$file"
             cmp --silent "source/$file" "/tmp/live-$file"
           done
-      - name: Preserve the previous tested preview for rollback
+      - name: Preserve previous tested previews for rollback
         run: |
           set -euo pipefail
           mkdir -p rollback/preview
           base="https://hiyan1118.github.io/tokyofoodpassport.github.io/preview"
-          for file in v0.1-r18.html v0.1-r18.css v0.1-r18.mjs v0.1-core-r18.mjs data-r18.js; do
+          for file in v0.1-r18.html v0.1-r18.css v0.1-r18.mjs v0.1-core-r18.mjs data-r18.js v0.1-r19.html v0.1-r19.css v0.1-r19.mjs v0.1-core-r19.mjs data-r19.js; do
             curl --fail --silent --show-error "$base/$file" -o "rollback/preview/$file"
           done
       - name: Keep production on canonical main and update the V0.1 preview only
@@ -109,11 +109,11 @@ jobs:
           cp preview-source/assets/branding/food-passport-logo-transparent.png _site/preview/assets/branding/
           cp preview-source/assets/icons/*.png _site/preview/assets/icons/
           cp preview-source/manifest.webmanifest _site/preview/manifest.webmanifest
-          sed -e 's#v0.1.css?fp=fp9#v0.1-r19.css?fp=fp9#' -e 's#data.js?fp=fp9#data-r19.js?fp=fp9#' -e 's#v0.1.mjs?fp=fp9#v0.1-r19.mjs?fp=fp9#' preview-source/v0.1.html > _site/preview/v0.1-r19.html
-          sed 's#v0.1-core.mjs?fp=fp9#v0.1-core-r19.mjs?fp=fp9#' preview-source/v0.1.mjs > _site/preview/v0.1-r19.mjs
-          cp preview-source/v0.1.css _site/preview/v0.1-r19.css
-          cp preview-source/v0.1-core.mjs _site/preview/v0.1-core-r19.mjs
-          cp preview-source/data.js _site/preview/data-r19.js
+          sed -e 's#v0.1.css?fp=fp9#v0.1-r20.css?fp=fp9#' -e 's#data.js?fp=fp9#data-r20.js?fp=fp9#' -e 's#v0.1.mjs?fp=fp9#v0.1-r20.mjs?fp=fp9#' preview-source/v0.1.html > _site/preview/v0.1-r20.html
+          sed 's#v0.1-core.mjs?fp=fp9#v0.1-core-r20.mjs?fp=fp9#' preview-source/v0.1.mjs > _site/preview/v0.1-r20.mjs
+          cp preview-source/v0.1.css _site/preview/v0.1-r20.css
+          cp preview-source/v0.1-core.mjs _site/preview/v0.1-core-r20.mjs
+          cp preview-source/data.js _site/preview/data-r20.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
