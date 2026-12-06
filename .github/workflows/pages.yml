@@ -1,4 +1,4 @@
-name: Test and publish Tokyo Food Passport preview r20
+name: Test canonical source and publish V0.2 preview r1
 
 on:
   push:
@@ -16,8 +16,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     outputs:
-      source_sha: ${{ steps.source.outputs.sha }}
-      preview_sha: ${{ steps.preview.outputs.sha }}
+      source_sha: ${ steps.source.outputs.sha }
+      v01_sha: ${ steps.v01.outputs.sha }
+      v02_sha: ${ steps.v02.outputs.sha }
     steps:
       - name: Check out canonical project source
         uses: actions/checkout@v4
@@ -25,35 +26,52 @@ jobs:
           repository: hiyan-khan/tokyo-food-globe
           ref: main
           path: source
-      - name: Record the exact source revision
+      - name: Record canonical revision
         id: source
         run: echo "sha=$(git -C source rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Check out V0.1 acceptance branch
+      - name: Check out V0.1 acceptance baseline
         uses: actions/checkout@v4
         with:
           repository: hiyan-khan/tokyo-food-globe
           ref: feature/food-passport-v0.1
-          path: preview-source
-      - name: Record the exact preview revision
-        id: preview
-        run: echo "sha=$(git -C preview-source rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          path: v01
+      - name: Record V0.1 acceptance revision
+        id: v01
+        run: echo "sha=$(git -C v01 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Check out V0.2 development branch
+        uses: actions/checkout@v4
+        with:
+          repository: hiyan-khan/tokyo-food-globe
+          ref: feature/food-passport-v0.2
+          path: v02
+      - name: Record V0.2 tested revision
+        id: v02
+        run: echo "sha=$(git -C v02 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Test canonical project source
+      - name: Test canonical source
         working-directory: source
         run: npm test
-      - name: Verify canonical generated restaurant data
+      - name: Verify canonical generated data
         working-directory: source
         run: |
           npm run data:build
           git diff --exit-code -- data.js
-      - name: Test V0.1 acceptance branch
-        working-directory: preview-source
+      - name: Test V0.1 acceptance baseline
+        working-directory: v01
         run: npm test
-      - name: Verify V0.1 restaurant data stays unchanged
-        working-directory: preview-source
+      - name: Verify V0.1 data remains unchanged
+        working-directory: v01
+        run: |
+          npm run data:build
+          git diff --exit-code -- data.js
+      - name: Test V0.2 development branch
+        working-directory: v02
+        run: npm test
+      - name: Verify V0.2 data remains unchanged
+        working-directory: v02
         run: |
           npm run data:build
           git diff --exit-code -- data.js
@@ -66,21 +84,27 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${ steps.deployment.outputs.page_url }
     steps:
-      - name: Check out the tested canonical source revision
+      - name: Check out exact tested source revisions
         uses: actions/checkout@v4
         with:
           repository: hiyan-khan/tokyo-food-globe
-          ref: ${{ needs.test.outputs.source_sha }}
+          ref: ${ needs.test.outputs.source_sha }
           path: source
-      - name: Check out the tested V0.1 acceptance revision
+      - name: Check out exact tested V0.1 acceptance revision
         uses: actions/checkout@v4
         with:
           repository: hiyan-khan/tokyo-food-globe
-          ref: ${{ needs.test.outputs.preview_sha }}
-          path: preview-source
-      - name: Verify the published production root still matches canonical main
+          ref: ${ needs.test.outputs.v01_sha }
+          path: v01
+      - name: Check out exact tested V0.2 revision
+        uses: actions/checkout@v4
+        with:
+          repository: hiyan-khan/tokyo-food-globe
+          ref: ${ needs.test.outputs.v02_sha }
+          path: v02
+      - name: Verify formal root is byte-identical to canonical main
         run: |
           set -euo pipefail
           base="https://hiyan1118.github.io/tokyofoodpassport.github.io"
@@ -88,37 +112,62 @@ jobs:
             curl --fail --silent --show-error "$base/$file" -o "/tmp/live-$file"
             cmp --silent "source/$file" "/tmp/live-$file"
           done
-      - name: Preserve previous tested previews for rollback
+      - name: Preserve tested preview snapshots for rollback
         run: |
           set -euo pipefail
           mkdir -p rollback/preview
           base="https://hiyan1118.github.io/tokyofoodpassport.github.io/preview"
-          for file in v0.1-r18.html v0.1-r18.css v0.1-r18.mjs v0.1-core-r18.mjs data-r18.js v0.1-r19.html v0.1-r19.css v0.1-r19.mjs v0.1-core-r19.mjs data-r19.js; do
+          for file in v0.1-r18.html v0.1-r18.css v0.1-r18.mjs v0.1-core-r18.mjs data-r18.js v0.1-r19.html v0.1-r19.css v0.1-r19.mjs v0.1-core-r19.mjs data-r19.js v0.1-r20.html v0.1-r20.css v0.1-r20.mjs v0.1-core-r20.mjs data-r20.js; do
             curl --fail --silent --show-error "$base/$file" -o "rollback/preview/$file"
           done
-      - name: Keep production on canonical main and update the V0.1 preview only
+          for file in v0.2-r1.html v0.2-r1.css v0.2-r1.mjs v0.1-v02.css v0.1-v02-r1.mjs v0.1-core-v02-r1.mjs v0.2-domain-r1.mjs v0.2-i18n-r1.mjs v0.2-passport-r1.mjs v0.2-store-r1.mjs v0.2-import-r1.mjs passport.config-v02-r1.json locations.metro-v02-r1.json taxonomy-v02-r1.json data-v0.2-r1.js; do
+            curl --fail --silent --show-error "$base/$file" -o "rollback/preview/$file" 2>/dev/null || true
+          done
+      - name: Keep formal root on main and publish versioned V0.2 preview
         run: |
+          set -euo pipefail
           mkdir -p _site/preview/assets/branding _site/preview/assets/icons
           cp rollback/preview/* _site/preview/
           cp source/index.html source/data.js source/restaurants.json _site/
-          cp preview-source/v0.1.html _site/preview/index.html
-          cp preview-source/v0.1.html _site/preview/v0.1.html
-          cp preview-source/restaurants.json preview-source/v0.1.css preview-source/v0.1.mjs preview-source/v0.1-core.mjs preview-source/data.js _site/preview/
-          cp preview-source/taxonomy.json _site/preview/taxonomy.json
-          cp preview-source/assets/branding/food-passport-logo.png _site/preview/assets/branding/
-          cp preview-source/assets/branding/food-passport-logo-transparent.png _site/preview/assets/branding/
-          cp preview-source/assets/icons/*.png _site/preview/assets/icons/
-          cp preview-source/manifest.webmanifest _site/preview/manifest.webmanifest
-          sed -e 's#v0.1.css?fp=fp9#v0.1-r20.css?fp=fp9#' -e 's#data.js?fp=fp9#data-r20.js?fp=fp9#' -e 's#v0.1.mjs?fp=fp9#v0.1-r20.mjs?fp=fp9#' preview-source/v0.1.html > _site/preview/v0.1-r20.html
-          sed 's#v0.1-core.mjs?fp=fp9#v0.1-core-r20.mjs?fp=fp9#' preview-source/v0.1.mjs > _site/preview/v0.1-r20.mjs
-          cp preview-source/v0.1.css _site/preview/v0.1-r20.css
-          cp preview-source/v0.1-core.mjs _site/preview/v0.1-core-r20.mjs
-          cp preview-source/data.js _site/preview/data-r20.js
+          cp v01/v0.1.html _site/preview/index.html
+          cp v01/v0.1.html _site/preview/v0.1.html
+          cp v01/restaurants.json v01/v0.1.css v01/v0.1.mjs v01/v0.1-core.mjs v01/data.js _site/preview/
+          cp v01/taxonomy.json _site/preview/taxonomy.json
+          cp v01/assets/branding/food-passport-logo.png v01/assets/branding/food-passport-logo-transparent.png _site/preview/assets/branding/
+          cp v01/assets/icons/*.png _site/preview/assets/icons/
+          cp v01/manifest.webmanifest _site/preview/manifest.webmanifest
+          sed -e 's#v0.1.css?fp=fp9#v0.1-r20.css?fp=fp9#' -e 's#data.js?fp=fp9#data-r20.js?fp=fp9#' -e 's#v0.1.mjs?fp=fp9#v0.1-r20.mjs?fp=fp9#' v01/v0.1.html > _site/preview/v0.1-r20.html
+          sed 's#v0.1-core.mjs?fp=fp9#v0.1-core-r20.mjs?fp=fp9#' v01/v0.1.mjs > _site/preview/v0.1-r20.mjs
+          cp v01/v0.1.css _site/preview/v0.1-r20.css
+          cp v01/v0.1-core.mjs _site/preview/v0.1-core-r20.mjs
+          cp v01/data.js _site/preview/data-r20.js
+          cp v02/assets/branding/food-passport-logo.png v02/assets/branding/food-passport-logo-transparent.png _site/preview/assets/branding/
+          cp v02/assets/icons/*.png _site/preview/assets/icons/
+          cp v02/manifest.webmanifest _site/preview/manifest.webmanifest
+          cp v02/v0.1.css _site/preview/v0.1-v02.css
+          cp v02/v0.1-core.mjs _site/preview/v0.1-core-v02-r1.mjs
+          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r1.mjs?fp=v02r1#' -e 's#taxonomy.json#taxonomy-v02-r1.json#g' v02/v0.1.mjs > _site/preview/v0.1-v02-r1.mjs
+          cp v02/v0.2.css _site/preview/v0.2-r1.css
+          cp v02/v0.2-domain.mjs _site/preview/v0.2-domain-r1.mjs
+          cp v02/v0.2-i18n.mjs _site/preview/v0.2-i18n-r1.mjs
+          cp v02/v0.2-passport.mjs _site/preview/v0.2-passport-r1.mjs
+          cp v02/v0.2-store.mjs _site/preview/v0.2-store-r1.mjs
+          cp v02/v0.2-import.mjs _site/preview/v0.2-import-r1.mjs
+          cp v02/passport.config.json _site/preview/passport.config-v02-r1.json
+          cp v02/locations.metro.json _site/preview/locations.metro-v02-r1.json
+          cp v02/taxonomy.json _site/preview/taxonomy-v02-r1.json
+          cp v02/data.js _site/preview/data-v0.2-r1.js
+          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r1.mjs?fp=v02r1#' -e 's#v0.2-i18n.mjs#v0.2-i18n-r1.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r1.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r1.mjs#g' -e 's#passport.config.json#passport.config-v02-r1.json#g' v02/v0.2.mjs > _site/preview/v0.2-r1.mjs
+          for file in v0.2-domain-r1.mjs v0.2-passport-r1.mjs v0.2-store-r1.mjs v0.2-import-r1.mjs; do
+            sed 's#v0.2-domain.mjs#v0.2-domain-r1.mjs#g' "_site/preview/$file" > "/tmp/$file"
+            mv "/tmp/$file" "_site/preview/$file"
+          done
+          sed -e 's#v0.1.css?fp=fp9#v0.1-v02.css?fp=v02r1#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r1.mjs?fp=v02r1#' -e 's#v0.2.css?fp=fp9#v0.2-r1.css?fp=v02r1#' -e 's#data.js?fp=fp9#data-v0.2-r1.js?fp=v02r1#' -e 's#v0.2.mjs?fp=fp9#v0.2-r1.mjs?fp=v02r1#' -e 's#taxonomy.json#taxonomy-v02-r1.json#g' v02/v0.2.html > _site/preview/v0.2-r1.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Upload site artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
