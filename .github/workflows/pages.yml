@@ -1,10 +1,8 @@
-name: Test and publish Tokyo Food Passport preview r18
+name: Test and publish Tokyo Food Passport preview r19
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       source_sha: ${{ steps.source.outputs.sha }}
+      preview_sha: ${{ steps.preview.outputs.sha }}
     steps:
       - name: Check out canonical project source
         uses: actions/checkout@v4
@@ -35,6 +34,9 @@ jobs:
           repository: hiyan-khan/tokyo-food-globe
           ref: feature/food-passport-v0.1
           path: preview-source
+      - name: Record the exact preview revision
+        id: preview
+        run: echo "sha=$(git -C preview-source rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -72,30 +74,46 @@ jobs:
           repository: hiyan-khan/tokyo-food-globe
           ref: ${{ needs.test.outputs.source_sha }}
           path: source
-      - name: Check out the tested V0.1 acceptance branch
+      - name: Check out the tested V0.1 acceptance revision
         uses: actions/checkout@v4
         with:
           repository: hiyan-khan/tokyo-food-globe
-          ref: feature/food-passport-v0.1
+          ref: ${{ needs.test.outputs.preview_sha }}
           path: preview-source
-      - name: Keep the existing production content and update the preview
+      - name: Verify the published production root still matches canonical main
+        run: |
+          set -euo pipefail
+          base="https://hiyan1118.github.io/tokyofoodpassport.github.io"
+          for file in index.html data.js restaurants.json; do
+            curl --fail --silent --show-error "$base/$file" -o "/tmp/live-$file"
+            cmp --silent "source/$file" "/tmp/live-$file"
+          done
+      - name: Preserve the previous tested preview for rollback
+        run: |
+          set -euo pipefail
+          mkdir -p rollback/preview
+          base="https://hiyan1118.github.io/tokyofoodpassport.github.io/preview"
+          for file in v0.1-r18.html v0.1-r18.css v0.1-r18.mjs v0.1-core-r18.mjs data-r18.js; do
+            curl --fail --silent --show-error "$base/$file" -o "rollback/preview/$file"
+          done
+      - name: Keep production on canonical main and update the V0.1 preview only
         run: |
           mkdir -p _site/preview/assets/branding _site/preview/assets/icons
+          cp rollback/preview/* _site/preview/
           cp source/index.html source/data.js source/restaurants.json _site/
-          cp preview-source/v0.1.html _site/preview/index.html && cp preview-source/restaurants.json _site/preview/restaurants.json
+          cp preview-source/v0.1.html _site/preview/index.html
           cp preview-source/v0.1.html _site/preview/v0.1.html
-          cp preview-source/v0.1.css preview-source/v0.1.mjs preview-source/v0.1-core.mjs preview-source/data.js _site/preview/
+          cp preview-source/restaurants.json preview-source/v0.1.css preview-source/v0.1.mjs preview-source/v0.1-core.mjs preview-source/data.js _site/preview/
           cp preview-source/taxonomy.json _site/preview/taxonomy.json
           cp preview-source/assets/branding/food-passport-logo.png _site/preview/assets/branding/
           cp preview-source/assets/branding/food-passport-logo-transparent.png _site/preview/assets/branding/
           cp preview-source/assets/icons/*.png _site/preview/assets/icons/
           cp preview-source/manifest.webmanifest _site/preview/manifest.webmanifest
-          # Publish a cache-isolated V0.1 acceptance URL.
-          sed -e 's#v0.1.css?fp=fp9#v0.1-r18.css?fp=fp9#' -e 's#data.js?fp=fp9#data-r18.js?fp=fp9#' -e 's#v0.1.mjs?fp=fp9#v0.1-r18.mjs?fp=fp9#' preview-source/v0.1.html > _site/preview/v0.1-r18.html
-          sed 's#v0.1-core.mjs?fp=fp9#v0.1-core-r18.mjs?fp=fp9#' preview-source/v0.1.mjs > _site/preview/v0.1-r18.mjs
-          cp preview-source/v0.1.css _site/preview/v0.1-r18.css
-          cp preview-source/v0.1-core.mjs _site/preview/v0.1-core-r18.mjs
-          cp preview-source/data.js _site/preview/data-r18.js
+          sed -e 's#v0.1.css?fp=fp9#v0.1-r19.css?fp=fp9#' -e 's#data.js?fp=fp9#data-r19.js?fp=fp9#' -e 's#v0.1.mjs?fp=fp9#v0.1-r19.mjs?fp=fp9#' preview-source/v0.1.html > _site/preview/v0.1-r19.html
+          sed 's#v0.1-core.mjs?fp=fp9#v0.1-core-r19.mjs?fp=fp9#' preview-source/v0.1.mjs > _site/preview/v0.1-r19.mjs
+          cp preview-source/v0.1.css _site/preview/v0.1-r19.css
+          cp preview-source/v0.1-core.mjs _site/preview/v0.1-core-r19.mjs
+          cp preview-source/data.js _site/preview/data-r19.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
