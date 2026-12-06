@@ -1,5 +1,5 @@
-name: Test canonical source and publish V0.2 r7 acceptance preview
-# V0.2 r7 preview; preserve formal root and prior versioned previews for rollback.
+name: Test canonical source and publish V0.2 r8 acceptance preview
+# V0.2 r8 preview; preserve formal root and prior versioned previews for rollback.
 
 on:
   push:
@@ -122,7 +122,7 @@ jobs:
             # GitHub Pages can briefly return 503 for old preview paths during deploy recovery.
             curl --retry 4 --retry-all-errors --retry-delay 2 --fail --silent --show-error "$base/$file" -o "rollback/preview/$file" || echo "Retaining tested V0.1 baseline from source checkout for $file"
           done
-          for file in v0.2-r5.html v0.2-r5.css v0.2-r5.mjs v0.1-v02-r5.css v0.1-v02-r5.mjs v0.1-core-v02-r5.mjs v0.2-domain-r5.mjs v0.2-i18n-r5.mjs v0.2-passport-r5.mjs v0.2-store-r5.mjs v0.2-import-r5.mjs passport.config-v02-r5.json locations.metro-v02-r5.json taxonomy-v02-r5.json data-v0.2-r5.js v0.2-r4.html v0.2-r4.css v0.2-r4.mjs v0.1-v02-r4.mjs v0.1-core-v02-r4.mjs v0.2-domain-r4.mjs v0.2-i18n-r4.mjs v0.2-passport-r4.mjs v0.2-store-r4.mjs v0.2-import-r4.mjs passport.config-v02-r4.json locations.metro-v02-r4.json taxonomy-v02-r4.json data-v0.2-r4.js; do
+          for file in v0.2-r5.html v0.2-r5.css v0.2-r5.mjs v0.2-r7.html v0.2-r7.css v0.2-r7.mjs v0.1-v02-r7.css v0.1-v02-r7.mjs v0.1-core-v02-r7.mjs v0.2-domain-r7.mjs v0.2-i18n-r7.mjs v0.2-passport-r7.mjs v0.2-store-r7.mjs v0.2-import-r7.mjs passport.config-v02-r7.json locations.metro-v02-r7.json taxonomy-v02-r7.json data-v0.2-r7.js v0.1-v02-r5.css v0.1-v02-r5.mjs v0.1-core-v02-r5.mjs v0.2-domain-r5.mjs v0.2-i18n-r5.mjs v0.2-passport-r5.mjs v0.2-store-r5.mjs v0.2-import-r5.mjs passport.config-v02-r5.json locations.metro-v02-r5.json taxonomy-v02-r5.json data-v0.2-r5.js v0.2-r4.html v0.2-r4.css v0.2-r4.mjs v0.1-v02-r4.mjs v0.1-core-v02-r4.mjs v0.2-domain-r4.mjs v0.2-i18n-r4.mjs v0.2-passport-r4.mjs v0.2-store-r4.mjs v0.2-import-r4.mjs passport.config-v02-r4.json locations.metro-v02-r4.json taxonomy-v02-r4.json data-v0.2-r4.js; do
             curl --retry 4 --retry-all-errors --retry-delay 2 --fail --silent --show-error "$base/$file" -o "rollback/preview/$file" 2>/dev/null || echo "Prior preview asset unavailable for rollback: $file"
           done
           for file in v0.2-r1.html v0.2-r1.css v0.2-r1.mjs v0.1-v02.css v0.1-v02-r1.mjs v0.1-core-v02-r1.mjs v0.2-domain-r1.mjs v0.2-i18n-r1.mjs v0.2-passport-r1.mjs v0.2-store-r1.mjs v0.2-import-r1.mjs passport.config-v02-r1.json locations.metro-v02-r1.json taxonomy-v02-r1.json data-v0.2-r1.js; do
@@ -149,34 +149,34 @@ jobs:
           cp v02/assets/branding/food-passport-logo.png v02/assets/branding/food-passport-logo-transparent.png _site/preview/assets/branding/
           cp v02/assets/icons/*.png _site/preview/assets/icons/
           cp v02/assets/maps/ne-110m-admin0.geojson v02/assets/maps/ATTRIBUTION.md _site/preview/assets/maps/
-          cp v02/manifest.webmanifest _site/preview/manifest-v02-r7.webmanifest
-          cp v02/v0.1.css _site/preview/v0.1-v02-r7.css
-          cp v02/v0.1-core.mjs _site/preview/v0.1-core-v02-r7.mjs
-          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r7.mjs?fp=v02r7#' -e 's#v0.2-domain.mjs?fp=v02r2#v0.2-domain-r7.mjs?fp=v02r7#' -e 's#taxonomy.json#taxonomy-v02-r7.json#g' v02/v0.1.mjs > _site/preview/v0.1-v02-r7.mjs
-          cp v02/v0.2-domain.mjs _site/preview/v0.2-domain-r7.mjs
-          cp v02/v0.2.css _site/preview/v0.2-r7.css
-          cp v02/v0.2-i18n.mjs _site/preview/v0.2-i18n-r7.mjs
-          cp v02/v0.2-passport.mjs _site/preview/v0.2-passport-r7.mjs
-          cp v02/v0.2-store.mjs _site/preview/v0.2-store-r7.mjs
-          cp v02/v0.2-import.mjs _site/preview/v0.2-import-r7.mjs
-          cp v02/passport.config.json _site/preview/passport.config-v02-r7.json
-          cp v02/locations.metro.json _site/preview/locations.metro-v02-r7.json
-          cp v02/taxonomy.json _site/preview/taxonomy-v02-r7.json
-          cp v02/data.js _site/preview/data-v0.2-r7.js
-          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r7.mjs?fp=v02r7#' -e 's#v0.2-i18n.mjs#v0.2-i18n-r7.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r7.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r7.mjs#g' -e 's#passport.config.json#passport.config-v02-r7.json#g' v02/v0.2.mjs > _site/preview/v0.2-r7.mjs
-          for file in v0.2-domain-r7.mjs v0.2-passport-r7.mjs v0.2-store-r7.mjs v0.2-import-r7.mjs; do
-            sed -e 's#v0.2-domain.mjs#v0.2-domain-r7.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r7.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r7.mjs#g' -e 's#v0.2-import.mjs#v0.2-import-r7.mjs#g' "_site/preview/$file" > "/tmp/$file"
+          cp v02/manifest.webmanifest _site/preview/manifest-v02-r8.webmanifest
+          cp v02/v0.1.css _site/preview/v0.1-v02-r8.css
+          cp v02/v0.1-core.mjs _site/preview/v0.1-core-v02-r8.mjs
+          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r8.mjs?fp=v02r8#' -e 's#v0.2-domain.mjs?fp=v02r2#v0.2-domain-r8.mjs?fp=v02r8#' -e 's#taxonomy.json#taxonomy-v02-r8.json#g' v02/v0.1.mjs > _site/preview/v0.1-v02-r8.mjs
+          cp v02/v0.2-domain.mjs _site/preview/v0.2-domain-r8.mjs
+          cp v02/v0.2.css _site/preview/v0.2-r8.css
+          cp v02/v0.2-i18n.mjs _site/preview/v0.2-i18n-r8.mjs
+          cp v02/v0.2-passport.mjs _site/preview/v0.2-passport-r8.mjs
+          cp v02/v0.2-store.mjs _site/preview/v0.2-store-r8.mjs
+          cp v02/v0.2-import.mjs _site/preview/v0.2-import-r8.mjs
+          cp v02/passport.config.json _site/preview/passport.config-v02-r8.json
+          cp v02/locations.metro.json _site/preview/locations.metro-v02-r8.json
+          cp v02/taxonomy.json _site/preview/taxonomy-v02-r8.json
+          cp v02/data.js _site/preview/data-v0.2-r8.js
+          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r8.mjs?fp=v02r8#' -e 's#v0.2-i18n.mjs#v0.2-i18n-r8.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r8.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r8.mjs#g' -e 's#passport.config.json#passport.config-v02-r8.json#g' v02/v0.2.mjs > _site/preview/v0.2-r8.mjs
+          for file in v0.2-domain-r8.mjs v0.2-passport-r8.mjs v0.2-store-r8.mjs v0.2-import-r8.mjs; do
+            sed -e 's#v0.2-domain.mjs#v0.2-domain-r8.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r8.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r8.mjs#g' -e 's#v0.2-import.mjs#v0.2-import-r8.mjs#g' "_site/preview/$file" > "/tmp/$file"
             mv "/tmp/$file" "_site/preview/$file"
           done
-          sed -e 's#v0.1.css?fp=fp9#v0.1-v02-r7.css?fp=v02r7#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r7.mjs?fp=v02r7#' -e 's#v0.2.css?fp=fp9#v0.2-r7.css?fp=v02r7#' -e 's#data.js?fp=fp9#data-v0.2-r7.js?fp=v02r7#' -e 's#v0.2.mjs?fp=fp9#v0.2-r7.mjs?fp=v02r7#' -e 's#taxonomy.json#taxonomy-v02-r7.json#g' -e 's#manifest.webmanifest#manifest-v02-r7.webmanifest#g' v02/v0.2.html > _site/preview/v0.2-r7.html
-          test -s _site/preview/v0.2-r7.html
-          test -s _site/preview/v0.2-r7.mjs
+          sed -e 's#v0.1.css?fp=fp9#v0.1-v02-r8.css?fp=v02r8#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r8.mjs?fp=v02r8#' -e 's#v0.2.css?fp=fp9#v0.2-r8.css?fp=v02r8#' -e 's#data.js?fp=fp9#data-v0.2-r8.js?fp=v02r8#' -e 's#v0.2.mjs?fp=fp9#v0.2-r8.mjs?fp=v02r8#' -e 's#taxonomy.json#taxonomy-v02-r8.json#g' -e 's#manifest.webmanifest#manifest-v02-r8.webmanifest#g' v02/v0.2.html > _site/preview/v0.2-r8.html
+          test -s _site/preview/v0.2-r8.html
+          test -s _site/preview/v0.2-r8.mjs
           test -s _site/preview/assets/maps/ne-110m-admin0.geojson
-          grep -q 'v0.2-passport-r7.mjs' _site/preview/v0.2-store-r7.mjs
-          ! grep -q 'from "./v0.2-passport.mjs"' _site/preview/v0.2-store-r7.mjs
-          grep -q 'v0.1-core-v02-r7.mjs' _site/preview/v0.2-r7.mjs
-          grep -q 'manifest-v02-r7.webmanifest' _site/preview/v0.2-r7.html
-          grep -q 'taxonomy-v02-r7.json' _site/preview/v0.1-v02-r7.mjs
+          grep -q 'v0.2-passport-r8.mjs' _site/preview/v0.2-store-r8.mjs
+          ! grep -q 'from "./v0.2-passport.mjs"' _site/preview/v0.2-store-r8.mjs
+          grep -q 'v0.1-core-v02-r8.mjs' _site/preview/v0.2-r8.mjs
+          grep -q 'manifest-v02-r8.webmanifest' _site/preview/v0.2-r8.html
+          grep -q 'taxonomy-v02-r8.json' _site/preview/v0.1-v02-r8.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
