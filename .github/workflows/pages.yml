@@ -1,4 +1,4 @@
-name: Test canonical source and publish V0.2 preview r2
+name: Test canonical source and publish V0.2 preview r3
 # V0.2 r2 preview; preserve the r1 acceptance snapshot for rollback.
 
 on:
