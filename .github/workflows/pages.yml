@@ -1,5 +1,5 @@
-name: Test canonical source and publish V0.2 r9 acceptance preview
-# V0.2 r9 preview; preserve formal root and prior versioned previews for rollback.
+name: Test canonical source and publish V0.2 r10 acceptance preview
+# V0.2 r10 preview; preserve formal root and prior versioned previews for rollback.
 
 on:
   push:
@@ -143,34 +143,34 @@ jobs:
           cp v02/assets/branding/food-passport-logo.png v02/assets/branding/food-passport-logo-transparent.png _site/preview/assets/branding/
           cp v02/assets/icons/*.png _site/preview/assets/icons/
           cp v02/assets/maps/ne-110m-admin0.geojson v02/assets/maps/ATTRIBUTION.md _site/preview/assets/maps/
-          cp v02/manifest.webmanifest _site/preview/manifest-v02-r9.webmanifest
-          cp v02/v0.1.css _site/preview/v0.1-v02-r9.css
-          cp v02/v0.1-core.mjs _site/preview/v0.1-core-v02-r9.mjs
-          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r9.mjs?fp=v02r9#' -e 's#v0.2-domain.mjs?fp=v02r2#v0.2-domain-r9.mjs?fp=v02r9#' -e 's#taxonomy.json#taxonomy-v02-r9.json#g' v02/v0.1.mjs > _site/preview/v0.1-v02-r9.mjs
-          cp v02/v0.2-domain.mjs _site/preview/v0.2-domain-r9.mjs
-          cp v02/v0.2.css _site/preview/v0.2-r9.css
-          cp v02/v0.2-i18n.mjs _site/preview/v0.2-i18n-r9.mjs
-          cp v02/v0.2-passport.mjs _site/preview/v0.2-passport-r9.mjs
-          cp v02/v0.2-store.mjs _site/preview/v0.2-store-r9.mjs
-          cp v02/v0.2-import.mjs _site/preview/v0.2-import-r9.mjs
-          cp v02/passport.config.json _site/preview/passport.config-v02-r9.json
-          cp v02/locations.metro.json _site/preview/locations.metro-v02-r9.json
-          cp v02/taxonomy.json _site/preview/taxonomy-v02-r9.json
-          cp v02/data.js _site/preview/data-v0.2-r9.js
-          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r9.mjs?fp=v02r9#' -e 's#v0.2-i18n.mjs#v0.2-i18n-r9.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r9.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r9.mjs#g' -e 's#passport.config.json#passport.config-v02-r9.json#g' v02/v0.2.mjs > _site/preview/v0.2-r9.mjs
-          for file in v0.2-domain-r9.mjs v0.2-passport-r9.mjs v0.2-store-r9.mjs v0.2-import-r9.mjs; do
-            sed -e 's#v0.2-domain.mjs#v0.2-domain-r9.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r9.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r9.mjs#g' -e 's#v0.2-import.mjs#v0.2-import-r9.mjs#g' "_site/preview/$file" > "/tmp/$file"
+          cp v02/manifest.webmanifest _site/preview/manifest-v02-r10.webmanifest
+          cp v02/v0.1.css _site/preview/v0.1-v02-r10.css
+          cp v02/v0.1-core.mjs _site/preview/v0.1-core-v02-r10.mjs
+          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r10.mjs?fp=v02r10#' -e 's#v0.2-domain.mjs?fp=v02r2#v0.2-domain-r10.mjs?fp=v02r10#' -e 's#taxonomy.json#taxonomy-v02-r10.json#g' v02/v0.1.mjs > _site/preview/v0.1-v02-r10.mjs
+          cp v02/v0.2-domain.mjs _site/preview/v0.2-domain-r10.mjs
+          cp v02/v0.2.css _site/preview/v0.2-r10.css
+          cp v02/v0.2-i18n.mjs _site/preview/v0.2-i18n-r10.mjs
+          cp v02/v0.2-passport.mjs _site/preview/v0.2-passport-r10.mjs
+          cp v02/v0.2-store.mjs _site/preview/v0.2-store-r10.mjs
+          cp v02/v0.2-import.mjs _site/preview/v0.2-import-r10.mjs
+          cp v02/passport.config.json _site/preview/passport.config-v02-r10.json
+          cp v02/locations.metro.json _site/preview/locations.metro-v02-r10.json
+          cp v02/taxonomy.json _site/preview/taxonomy-v02-r10.json
+          cp v02/data.js _site/preview/data-v0.2-r10.js
+          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r10.mjs?fp=v02r10#' -e 's#v0.2-i18n.mjs#v0.2-i18n-r10.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r10.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r10.mjs#g' -e 's#passport.config.json#passport.config-v02-r10.json#g' v02/v0.2.mjs > _site/preview/v0.2-r10.mjs
+          for file in v0.2-domain-r10.mjs v0.2-passport-r10.mjs v0.2-store-r10.mjs v0.2-import-r10.mjs; do
+            sed -e 's#v0.2-domain.mjs#v0.2-domain-r10.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r10.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r10.mjs#g' -e 's#v0.2-import.mjs#v0.2-import-r10.mjs#g' "_site/preview/$file" > "/tmp/$file"
             mv "/tmp/$file" "_site/preview/$file"
           done
-          sed -e 's#v0.1.css?fp=fp9#v0.1-v02-r9.css?fp=v02r9#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r9.mjs?fp=v02r9#' -e 's#v0.2.css?fp=fp9#v0.2-r9.css?fp=v02r9#' -e 's#data.js?fp=fp9#data-v0.2-r9.js?fp=v02r9#' -e 's#v0.2.mjs?fp=fp9#v0.2-r9.mjs?fp=v02r9#' -e 's#taxonomy.json#taxonomy-v02-r9.json#g' -e 's#manifest.webmanifest#manifest-v02-r9.webmanifest#g' v02/v0.2.html > _site/preview/v0.2-r9.html
-          test -s _site/preview/v0.2-r9.html
-          test -s _site/preview/v0.2-r9.mjs
+          sed -e 's#v0.1.css?fp=fp9#v0.1-v02-r10.css?fp=v02r10#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r10.mjs?fp=v02r10#' -e 's#v0.2.css?fp=fp9#v0.2-r10.css?fp=v02r10#' -e 's#data.js?fp=fp9#data-v0.2-r10.js?fp=v02r10#' -e 's#v0.2.mjs?fp=fp9#v0.2-r10.mjs?fp=v02r10#' -e 's#taxonomy.json#taxonomy-v02-r10.json#g' -e 's#manifest.webmanifest#manifest-v02-r10.webmanifest#g' v02/v0.2.html > _site/preview/v0.2-r10.html
+          test -s _site/preview/v0.2-r10.html
+          test -s _site/preview/v0.2-r10.mjs
           test -s _site/preview/assets/maps/ne-110m-admin0.geojson
-          grep -q 'v0.2-passport-r9.mjs' _site/preview/v0.2-store-r9.mjs
-          ! grep -q 'from "./v0.2-passport.mjs"' _site/preview/v0.2-store-r9.mjs
-          grep -q 'v0.1-core-v02-r9.mjs' _site/preview/v0.2-r9.mjs
-          grep -q 'manifest-v02-r9.webmanifest' _site/preview/v0.2-r9.html
-          grep -q 'taxonomy-v02-r9.json' _site/preview/v0.1-v02-r9.mjs
+          grep -q 'v0.2-passport-r10.mjs' _site/preview/v0.2-store-r10.mjs
+          ! grep -q 'from "./v0.2-passport.mjs"' _site/preview/v0.2-store-r10.mjs
+          grep -q 'v0.1-core-v02-r10.mjs' _site/preview/v0.2-r10.mjs
+          grep -q 'manifest-v02-r10.webmanifest' _site/preview/v0.2-r10.html
+          grep -q 'taxonomy-v02-r10.json' _site/preview/v0.1-v02-r10.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -179,6 +179,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Wait for uploaded Pages artifact indexing
+        run: sleep 15
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
