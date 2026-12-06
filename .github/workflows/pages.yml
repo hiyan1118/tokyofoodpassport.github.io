@@ -16,9 +16,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     outputs:
-      source_sha: ${ steps.source.outputs.sha }
-      v01_sha: ${ steps.v01.outputs.sha }
-      v02_sha: ${ steps.v02.outputs.sha }
+      source_sha: ${{ steps.source.outputs.sha }}
+      v01_sha: ${{ steps.v01.outputs.sha }}
+      v02_sha: ${{ steps.v02.outputs.sha }}
     steps:
       - name: Check out canonical project source
         uses: actions/checkout@v4
@@ -84,25 +84,25 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${ steps.deployment.outputs.page_url }
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out exact tested source revisions
         uses: actions/checkout@v4
         with:
           repository: hiyan-khan/tokyo-food-globe
-          ref: ${ needs.test.outputs.source_sha }
+          ref: ${{ needs.test.outputs.source_sha }}
           path: source
       - name: Check out exact tested V0.1 acceptance revision
         uses: actions/checkout@v4
         with:
           repository: hiyan-khan/tokyo-food-globe
-          ref: ${ needs.test.outputs.v01_sha }
+          ref: ${{ needs.test.outputs.v01_sha }}
           path: v01
       - name: Check out exact tested V0.2 revision
         uses: actions/checkout@v4
         with:
           repository: hiyan-khan/tokyo-food-globe
-          ref: ${ needs.test.outputs.v02_sha }
+          ref: ${{ needs.test.outputs.v02_sha }}
           path: v02
       - name: Verify formal root is byte-identical to canonical main
         run: |
