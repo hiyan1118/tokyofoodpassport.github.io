@@ -162,7 +162,7 @@ jobs:
           cp v02/data.js _site/preview/data-v0.2-r2.js
           sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r2.mjs?fp=v02r2#' -e 's#v0.2-i18n.mjs#v0.2-i18n-r2.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r2.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r2.mjs#g' -e 's#passport.config.json#passport.config-v02-r2.json#g' v02/v0.2.mjs > _site/preview/v0.2-r2.mjs
           for file in v0.2-domain-r2.mjs v0.2-passport-r2.mjs v0.2-store-r2.mjs v0.2-import-r2.mjs; do
-            sed 's#v0.2-domain.mjs#v0.2-domain-r2.mjs#g' "_site/preview/$file" > "/tmp/$file"
+            sed -e 's#v0.2-domain.mjs#v0.2-domain-r2.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r2.mjs#g' "_site/preview/$file" > "/tmp/$file"
             mv "/tmp/$file" "_site/preview/$file"
           done
           sed -e 's#v0.1.css?fp=fp9#v0.1-v02.css?fp=v02r2#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r2.mjs?fp=v02r2#' -e 's#v0.2.css?fp=fp9#v0.2-r2.css?fp=v02r2#' -e 's#data.js?fp=fp9#data-v0.2-r2.js?fp=v02r2#' -e 's#v0.2.mjs?fp=fp9#v0.2-r2.mjs?fp=v02r2#' -e 's#taxonomy.json#taxonomy-v02-r2.json#g' v02/v0.2.html > _site/preview/v0.2-r2.html
