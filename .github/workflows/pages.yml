@@ -1,4 +1,5 @@
 name: Test canonical source and publish V0.2 preview r1
+# Fresh Actions revision for retrying the same isolated preview artifact.
 
 on:
   push:
