@@ -1,4 +1,4 @@
-name: Test canonical source and publish V0.2 preview r7
+name: Test canonical source and publish V0.2 r7 acceptance preview
 # V0.2 r7 preview; preserve formal root and prior versioned previews for rollback.
 
 on:
@@ -174,6 +174,9 @@ jobs:
           test -s _site/preview/assets/maps/ne-110m-admin0.geojson
           grep -q 'v0.2-passport-r7.mjs' _site/preview/v0.2-store-r7.mjs
           ! grep -q 'from "./v0.2-passport.mjs"' _site/preview/v0.2-store-r7.mjs
+          grep -q 'v0.1-core-v02-r7.mjs' _site/preview/v0.2-r7.mjs
+          grep -q 'manifest-v02-r7.webmanifest' _site/preview/v0.2-r7.html
+          grep -q 'taxonomy-v02-r7.json' _site/preview/v0.1-v02-r7.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
