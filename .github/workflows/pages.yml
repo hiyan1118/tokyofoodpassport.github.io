@@ -1,5 +1,5 @@
-name: Test canonical source and publish V0.2 preview r6
-# V0.2 r2 preview; preserve the r1 acceptance snapshot for rollback.
+name: Test canonical source and publish V0.2 preview r7
+# V0.2 r7 preview; preserve formal root and prior versioned previews for rollback.
 
 on:
   push:
@@ -131,7 +131,7 @@ jobs:
       - name: Keep formal root on main and publish versioned V0.2 preview
         run: |
           set -euo pipefail
-          mkdir -p _site/preview/assets/branding _site/preview/assets/icons
+          mkdir -p _site/preview/assets/branding _site/preview/assets/icons _site/preview/assets/maps
           if compgen -G 'rollback/preview/*' > /dev/null; then cp rollback/preview/* _site/preview/; fi
           cp source/index.html source/data.js source/restaurants.json _site/
           cp v01/v0.1.html _site/preview/index.html
@@ -148,40 +148,41 @@ jobs:
           cp v01/data.js _site/preview/data-r20.js
           cp v02/assets/branding/food-passport-logo.png v02/assets/branding/food-passport-logo-transparent.png _site/preview/assets/branding/
           cp v02/assets/icons/*.png _site/preview/assets/icons/
+          cp v02/assets/maps/ne-110m-admin0.geojson v02/assets/maps/ATTRIBUTION.md _site/preview/assets/maps/
           cp v02/manifest.webmanifest _site/preview/manifest.webmanifest
-          cp v02/v0.1.css _site/preview/v0.1-v02.css
-          cp v02/v0.1-core.mjs _site/preview/v0.1-core-v02-r2.mjs
-          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r2.mjs?fp=v02r2#' -e 's#v0.2-domain.mjs?fp=v02r2#v0.2-domain-r2.mjs?fp=v02r2#' -e 's#taxonomy.json#taxonomy-v02-r2.json#g' v02/v0.1.mjs > _site/preview/v0.1-v02-r2.mjs
+          cp v02/v0.1.css _site/preview/v0.1-v02-r7.css
+          cp v02/v0.1-core.mjs _site/preview/v0.1-core-v02-r7.mjs
+          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r2.mjs?fp=v02r2#' -e 's#v0.2-domain.mjs?fp=v02r2#v0.2-domain-r7.mjs?fp=v02r2#' -e 's#taxonomy.json#taxonomy-v02-r7.json#g' v02/v0.1.mjs > _site/preview/v0.1-v02-r7.mjs
           cp v02/v0.2-domain.mjs _site/preview/v0.2-domain-r2.mjs
-          cp v02/v0.2.css _site/preview/v0.2-r2.css
+          cp v02/v0.2.css _site/preview/v0.2-r7.css
           cp v02/v0.2-domain.mjs _site/preview/v0.2-domain-r2.mjs
-          cp v02/v0.2-i18n.mjs _site/preview/v0.2-i18n-r2.mjs
-          cp v02/v0.2-passport.mjs _site/preview/v0.2-passport-r2.mjs
-          cp v02/v0.2-store.mjs _site/preview/v0.2-store-r2.mjs
-          cp v02/v0.2-import.mjs _site/preview/v0.2-import-r2.mjs
-          cp v02/passport.config.json _site/preview/passport.config-v02-r2.json
-          cp v02/locations.metro.json _site/preview/locations.metro-v02-r2.json
+          cp v02/v0.2-i18n.mjs _site/preview/v0.2-i18n-r7.mjs
+          cp v02/v0.2-passport.mjs _site/preview/v0.2-passport-r7.mjs
+          cp v02/v0.2-store.mjs _site/preview/v0.2-store-r7.mjs
+          cp v02/v0.2-import.mjs _site/preview/v0.2-import-r7.mjs
+          cp v02/passport.config.json _site/preview/passport.config-v02-r7.json
+          cp v02/locations.metro.json _site/preview/locations.metro-v02-r7.json
           cp v02/taxonomy.json _site/preview/taxonomy-v02-r2.json
-          cp v02/data.js _site/preview/data-v0.2-r2.js
-          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r2.mjs?fp=v02r2#' -e 's#v0.2-i18n.mjs#v0.2-i18n-r2.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r2.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r2.mjs#g' -e 's#passport.config.json#passport.config-v02-r2.json#g' v02/v0.2.mjs > _site/preview/v0.2-r2.mjs
+          cp v02/data.js _site/preview/data-v0.2-r7.js
+          sed -e 's#v0.1-core.mjs?fp=fp9#v0.1-core-v02-r2.mjs?fp=v02r2#' -e 's#v0.2-i18n.mjs#v0.2-i18n-r2.mjs#g' -e 's#v0.2-store.mjs#v0.2-store-r2.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r2.mjs#g' -e 's#passport.config.json#passport.config-v02-r2.json#g' v02/v0.2.mjs > _site/preview/v0.2-r7.mjs
           for file in v0.2-domain-r2.mjs v0.2-passport-r2.mjs v0.2-store-r2.mjs v0.2-import-r2.mjs; do
             sed -e 's#v0.2-domain.mjs#v0.2-domain-r2.mjs#g' -e 's#v0.2-passport.mjs#v0.2-passport-r2.mjs#g' "_site/preview/$file" > "/tmp/$file"
             mv "/tmp/$file" "_site/preview/$file"
           done
-          sed -e 's#v0.1.css?fp=fp9#v0.1-v02.css?fp=v02r2#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r2.mjs?fp=v02r2#' -e 's#v0.2.css?fp=fp9#v0.2-r2.css?fp=v02r2#' -e 's#data.js?fp=fp9#data-v0.2-r2.js?fp=v02r2#' -e 's#v0.2.mjs?fp=fp9#v0.2-r2.mjs?fp=v02r2#' -e 's#taxonomy.json#taxonomy-v02-r2.json#g' v02/v0.2.html > _site/preview/v0.2-r2.html
-          # Publish a cache-busted r5 copy; fresh mobile asset paths avoid stale module bundles.
+          sed -e 's#v0.1.css?fp=fp9#v0.1-v02-r7.css?fp=v02r7#' -e 's#v0.1.mjs?fp=fp9#v0.1-v02-r7.mjs?fp=v02r7#' -e 's#v0.2.css?fp=fp9#v0.2-r7.css?fp=v02r7#' -e 's#data.js?fp=fp9#data-v0.2-r7.js?fp=v02r7#' -e 's#v0.2.mjs?fp=fp9#v0.2-r2.mjs?fp=v02r2#' -e 's#taxonomy.json#taxonomy-v02-r2.json#g' v02/v0.2.html > _site/preview/v0.2-r2.html
+          # Publish a cache-busted r7 copy; fresh mobile asset paths avoid stale module bundles.
           for file in _site/preview/*r2*; do
             base="$(basename "$file")"
-            target="_site/preview/${base//r2/r5}"
+            target="_site/preview/${base//r2/r7}"
             case "$file" in
               *.html|*.css|*.mjs) sed 's/r2/r5/g' "$file" > "$target" ;;
               *) cp "$file" "$target" ;;
             esac
           done
-          test -s _site/preview/v0.2-r5.html
-          test -s _site/preview/v0.2-r5.mjs
-          test -s _site/preview/v0.2-store-r5.mjs
-          grep -q 'v0.2-passport-r5.mjs' _site/preview/v0.2-store-r5.mjs
+          test -s _site/preview/v0.2-r7.html
+          test -s _site/preview/v0.2-r7.mjs
+          test -s _site/preview/v0.2-store-r7.mjs
+          grep -q 'v0.2-passport-r7.mjs' _site/preview/v0.2-store-r7.mjs
           ! grep -q 'from "./v0.2-passport.mjs"' _site/preview/v0.2-store-r5.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
