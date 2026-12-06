@@ -1,5 +1,5 @@
-name: Test canonical source and publish V0.2 r11 acceptance preview
-# V0.2 r11 preview; preserve formal root and prior versioned previews for rollback.
+name: Test canonical source and publish isolated V0.2 r12 A-B previews
+# Keep the formal root on canonical main; publish Issue #5 and globe A/B previews under a versioned path.
 
 on:
   push:
@@ -20,6 +20,7 @@ jobs:
       source_sha: ${{ steps.source.outputs.sha }}
       v01_sha: ${{ steps.v01.outputs.sha }}
       v02_sha: ${{ steps.v02.outputs.sha }}
+      v02r12_sha: ${{ steps.v02r12.outputs.sha }}
     steps:
       - name: Check out canonical project source
         uses: actions/checkout@v4
@@ -48,6 +49,15 @@ jobs:
       - name: Record V0.2 tested revision
         id: v02
         run: echo "sha=$(git -C v02 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Check out Issue #5 architecture and globe comparison branch
+        uses: actions/checkout@v4
+        with:
+          repository: hiyan-khan/tokyo-food-globe
+          ref: feature/food-passport-v0.2-issue5
+          path: v02r12
+      - name: Record Issue #5 tested revision
+        id: v02r12
+        run: echo "sha=$(git -C v02r12 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -76,6 +86,15 @@ jobs:
         run: |
           npm run data:build
           git diff --exit-code -- data.js
+      - name: Test Issue #5 V0.2 architecture and A/B globe variants
+        working-directory: v02r12
+        run: npm test
+      - name: Validate split data packages and reproducible compatibility output
+        working-directory: v02r12
+        run: |
+          npm run data:validate
+          npm run data:build
+          git diff --exit-code -- data.js restaurants.json taxonomy.json
   deploy:
     needs: test
     runs-on: ubuntu-latest
@@ -105,6 +124,12 @@ jobs:
           repository: hiyan-khan/tokyo-food-globe
           ref: ${{ needs.test.outputs.v02_sha }}
           path: v02
+      - name: Check out exact tested Issue #5 V0.2 revision
+        uses: actions/checkout@v4
+        with:
+          repository: hiyan-khan/tokyo-food-globe
+          ref: ${{ needs.test.outputs.v02r12_sha }}
+          path: v02r12
       - name: Verify formal root is byte-identical to canonical main
         run: |
           set -euo pipefail
@@ -171,6 +196,28 @@ jobs:
           grep -q 'v0.1-core-v02-r11.mjs' _site/preview/v0.2-r11.mjs
           grep -q 'manifest-v02-r11.webmanifest' _site/preview/v0.2-r11.html
           grep -q 'taxonomy-v02-r11.json' _site/preview/v0.1-v02-r11.mjs
+      - name: Build isolated Issue #5 V0.2 pixel and vector previews
+        run: |
+          set -euo pipefail
+          preview="_site/preview/v0.2-r12"
+          mkdir -p "$preview/assets/branding" "$preview/assets/icons" "$preview/assets/maps" "$preview/data/global" "$preview/data/cities/tokyo" "$preview/scripts"
+          cp v02r12/v0.1.css v02r12/v0.1-core.mjs v02r12/v0.1.mjs "$preview/"
+          cp v02r12/v0.2.css v02r12/v0.2.mjs v02r12/v0.2-boot.mjs "$preview/"
+          cp v02r12/v0.2-domain.mjs v02r12/v0.2-i18n.mjs v02r12/v0.2-passport.mjs v02r12/v0.2-store.mjs v02r12/v0.2-import.mjs "$preview/"
+          cp v02r12/catalog-runtime.mjs v02r12/passport.config.json v02r12/locations.metro.json v02r12/taxonomy.json v02r12/restaurants.json "$preview/"
+          cp v02r12/scripts/catalog-validation.mjs "$preview/scripts/"
+          cp v02r12/data/manifest.json "$preview/data/"
+          cp v02r12/data/global/geography.json v02r12/data/global/cuisines.json "$preview/data/global/"
+          cp v02r12/data/cities/tokyo/restaurants.json "$preview/data/cities/tokyo/"
+          cp v02r12/assets/branding/food-passport-logo.png v02r12/assets/branding/food-passport-logo-transparent.png "$preview/assets/branding/"
+          cp v02r12/assets/icons/*.png "$preview/assets/icons/"
+          cp v02r12/assets/maps/ne-110m-admin0.geojson v02r12/assets/maps/ATTRIBUTION.md "$preview/assets/maps/"
+          sed 's#"start_url": "./"#"start_url": "./a.html"#' v02r12/manifest.webmanifest > "$preview/manifest.webmanifest"
+          sed 's#href="./v0.2.html"#href="./a.html"#' v02r12/v0.2.html > "$preview/a.html"
+          sed 's#href="./v0.2.html"#href="./a.html"#' v02r12/v0.2.html > "$preview/b.html"
+          for file in "$preview/a.html" "$preview/b.html" "$preview/v0.2-boot.mjs" "$preview/v0.2.mjs" "$preview/v0.1.mjs" "$preview/catalog-runtime.mjs" "$preview/data/manifest.json" "$preview/data/global/geography.json" "$preview/data/global/cuisines.json" "$preview/data/cities/tokyo/restaurants.json"; do test -s "$file"; done
+          grep -q 'v0.2-boot.mjs' "$preview/a.html"
+          grep -q 'v0.2-r12' "$preview/data/manifest.json" || grep -q 'tokyo-current-v0.2-r11' "$preview/data/manifest.json"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
