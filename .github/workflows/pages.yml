@@ -1,4 +1,4 @@
-name: Test and publish Tokyo Food Passport preview r17
+name: Test and publish Tokyo Food Passport preview r18
 
 on:
   push:
@@ -78,7 +78,7 @@ jobs:
           repository: hiyan-khan/tokyo-food-globe
           ref: feature/food-passport-v0.1
           path: preview-source
-      - name: Prepare production and acceptance preview files
+      - name: Keep the existing production content and update the preview
         run: |
           mkdir -p _site/preview/assets/branding _site/preview/assets/icons
           cp source/index.html source/data.js source/restaurants.json _site/
@@ -91,11 +91,11 @@ jobs:
           cp preview-source/assets/icons/*.png _site/preview/assets/icons/
           cp preview-source/manifest.webmanifest _site/preview/manifest.webmanifest
           # Publish a cache-isolated V0.1 acceptance URL.
-          sed -e 's#v0.1.css?fp=fp9#v0.1-r17.css?fp=fp9#' -e 's#data.js?fp=fp9#data-r17.js?fp=fp9#' -e 's#v0.1.mjs?fp=fp9#v0.1-r17.mjs?fp=fp9#' preview-source/v0.1.html > _site/preview/v0.1-r17.html
-          sed 's#v0.1-core.mjs?fp=fp9#v0.1-core-r17.mjs?fp=fp9#' preview-source/v0.1.mjs > _site/preview/v0.1-r17.mjs
-          cp preview-source/v0.1.css _site/preview/v0.1-r17.css
-          cp preview-source/v0.1-core.mjs _site/preview/v0.1-core-r17.mjs
-          cp preview-source/data.js _site/preview/data-r17.js
+          sed -e 's#v0.1.css?fp=fp9#v0.1-r18.css?fp=fp9#' -e 's#data.js?fp=fp9#data-r18.js?fp=fp9#' -e 's#v0.1.mjs?fp=fp9#v0.1-r18.mjs?fp=fp9#' preview-source/v0.1.html > _site/preview/v0.1-r18.html
+          sed 's#v0.1-core.mjs?fp=fp9#v0.1-core-r18.mjs?fp=fp9#' preview-source/v0.1.mjs > _site/preview/v0.1-r18.mjs
+          cp preview-source/v0.1.css _site/preview/v0.1-r18.css
+          cp preview-source/v0.1-core.mjs _site/preview/v0.1-core-r18.mjs
+          cp preview-source/data.js _site/preview/data-r18.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
