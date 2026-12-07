@@ -1,6 +1,7 @@
 # Food Passport Pages publishing
 
 - [Production site](https://hiyan1118.github.io/tokyofoodpassport.github.io/)
+- [Public V0.2 acceptance preview, Issue #4 revision 7](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.2-issue4-r7/)
 - [Public V0.2 acceptance preview, 7916a35](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.2-7916a35/)
 - [Source repository](https://github.com/hiyan-khan/tokyo-food-globe)
 
