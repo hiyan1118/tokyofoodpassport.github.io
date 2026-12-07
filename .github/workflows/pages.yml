@@ -252,7 +252,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: hiyan-khan/tokyo-food-globe
-          ref: 91e25e10ed53332bfd9cbe184a9cbe5a289771f1
+          ref: d667037feab3a4b1767937f898e469bc1e3c07cc
           path: acceptance-v02-issue4-r10
       - name: Set up Node.js for pinned acceptance builds
         uses: actions/setup-node@v4
