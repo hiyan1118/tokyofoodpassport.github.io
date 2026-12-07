@@ -236,6 +236,12 @@ jobs:
           repository: hiyan-khan/tokyo-food-globe
           ref: 440b3a0383c4cfd792774e0f48f280422aaa9a88
           path: acceptance-v02-issue4-r9
+      - name: Check out the PR 7 content acceptance build
+        uses: actions/checkout@v4
+        with:
+          repository: hiyan-khan/tokyo-food-globe
+          ref: 0b401435d70c1222444ea6a7fbc78b040f6c4790
+          path: acceptance-v02-pr7-r1
       - name: Set up Node.js for the V0.2 acceptance builds
         uses: actions/setup-node@v4
         with:
@@ -257,11 +263,14 @@ jobs:
             mkdir "$preview"
             cp -a "$source/dist/." "$preview/"
             test -s "$preview/index.html"
-            test -s "$preview/data/cities/tokyo/tokyo-2026-12-06-v02-review.json"
+            local catalog
+            catalog=$(node -p 'require("./" + process.argv[1]).cities.find((city) => city.id === "tokyo").catalogUrl' "$preview/data/manifest.json")
+            test -s "$preview/data/$catalog"
           }
           build_preview acceptance-v02-7916a35 v0.2-7916a35
           build_preview acceptance-v02-issue4-r7 v0.2-issue4-r7 --acceptance food-passport-acceptance-issue4-r7
           build_preview acceptance-v02-issue4-r9 v0.2-issue4-r9 --acceptance food-passport-acceptance-issue4-r9
+          build_preview acceptance-v02-pr7-r1 v0.2-pr7-r1 --acceptance food-passport-acceptance-pr7-r1
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
