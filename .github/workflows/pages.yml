@@ -230,6 +230,12 @@ jobs:
           repository: hiyan-khan/tokyo-food-globe
           ref: 8358e040a37ea6fbd6bde70516885c775e636baf
           path: acceptance-v02-issue4-r7
+      - name: Check out the Issue 4 revisions 8 and 9 acceptance build
+        uses: actions/checkout@v4
+        with:
+          repository: hiyan-khan/tokyo-food-globe
+          ref: 440b3a0383c4cfd792774e0f48f280422aaa9a88
+          path: acceptance-v02-issue4-r9
       - name: Set up Node.js for the V0.2 acceptance builds
         uses: actions/setup-node@v4
         with:
@@ -255,6 +261,7 @@ jobs:
           }
           build_preview acceptance-v02-7916a35 v0.2-7916a35
           build_preview acceptance-v02-issue4-r7 v0.2-issue4-r7 --acceptance food-passport-acceptance-issue4-r7
+          build_preview acceptance-v02-issue4-r9 v0.2-issue4-r9 --acceptance food-passport-acceptance-issue4-r9
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
