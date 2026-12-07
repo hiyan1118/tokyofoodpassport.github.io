@@ -260,6 +260,12 @@ jobs:
           repository: hiyan-khan/tokyo-food-globe
           ref: 77492deae893f031f23fa1d4283581291986069f
           path: acceptance-v03-r2
+      - name: Check out the Food Passport V0.3 r3 WebKit compatibility build
+        uses: actions/checkout@v4
+        with:
+          repository: hiyan-khan/tokyo-food-globe
+          ref: 99149b8955a8667714bf236300e5f357058f39bf
+          path: acceptance-v03-r3
       - name: Set up Node.js for pinned acceptance builds
         uses: actions/setup-node@v4
         with:
@@ -292,6 +298,7 @@ jobs:
           build_preview acceptance-v02-issue4-r10 v0.2-issue4-r10 --acceptance food-passport-acceptance-issue4-r10 --offline
           build_preview acceptance-v03-r1 v0.3-r1 --acceptance food-passport-acceptance-v03-r1
           build_preview acceptance-v03-r2 v0.3-r2 --acceptance food-passport-acceptance-v03-r2 --offline
+          build_preview acceptance-v03-r3 v0.3-r3 --acceptance food-passport-acceptance-v03-r3 --offline
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

@@ -1,6 +1,7 @@
 # Food Passport Pages publishing
 
 - [Production site](https://hiyan1118.github.io/tokyofoodpassport.github.io/)
+- [Public V0.3 r3 acceptance preview, integrated passports with WebKit offline artwork](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.3-r3/)
 - [Public V0.3 r2 acceptance preview, integrated continent passports and offline catalog](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.3-r2/)
 - [Public V0.3 acceptance preview, continent passports](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.3-r1/)
 - [Public V0.2 r10 final acceptance preview](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.2-issue4-r10/)
