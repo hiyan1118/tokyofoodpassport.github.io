@@ -1,9 +1,11 @@
-# Tokyo Food Passport — public site
+# Food Passport Pages publishing
 
-Public website: https://tokyofoodpassport.github.io/
+- [Production site](https://hiyan1118.github.io/tokyofoodpassport.github.io/)
+- [Public V0.2 acceptance preview, 7916a35](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.2-7916a35/)
+- [Source repository](https://github.com/hiyan-khan/tokyo-food-globe)
 
-## Source of truth
+The Pages workflow publishes the formal site and its historical previews from the source repository. This repository maintains the deployment workflow and serves the resulting build files.
 
-The only maintained project source and restaurant database are in [hiyan-khan/tokyo-food-globe](https://github.com/hiyan-khan/tokyo-food-globe). This Pages repository contains only the deployment workflow. It checks out that public source, runs its tests and data consistency check, and publishes the tested files here.
+Publish acceptance builds under their own versioned `preview/` directory on GitHub Pages. Pin the source commit, run its tests and data validation, and copy the tested build into a new directory in the Pages artifact. Preserve the production files and previous preview directories. Share the public `github.io` URL after checking anonymous access and the loaded catalog version.
 
-The site checks for source updates every 15 minutes and can also be run manually from the Actions tab. The source repository continues to publish the free backup site at https://hiyan-khan.github.io/tokyo-food-globe/ on every main-branch update.
+The workflow runs on pushes to this publishing repository's `main` branch and can also be run from the Actions tab.

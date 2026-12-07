@@ -1,4 +1,4 @@
-name: Test canonical source and publish isolated V0.2 r13 A-B previews
+name: Publish Food Passport and isolated acceptance previews
 # Keep the formal root on canonical main; publish Issue #5 and globe A/B previews under a versioned path.
 
 on:
@@ -218,6 +218,31 @@ jobs:
           for file in "$preview/a.html" "$preview/b.html" "$preview/v0.2-boot.mjs" "$preview/v0.2.mjs" "$preview/v0.1.mjs" "$preview/restaurant-eligibility.mjs" "$preview/catalog-runtime.mjs" "$preview/data/manifest.json" "$preview/data/global/geography.json" "$preview/data/global/cuisines.json" "$preview/data/cities/tokyo/restaurants.json"; do test -s "$file"; done
           grep -q 'v0.2-boot.mjs' "$preview/a.html"
           grep -q 'tokyo-current-v0.2-r11' "$preview/data/manifest.json"
+      - name: Check out the tested V0.2 acceptance revision
+        uses: actions/checkout@v4
+        with:
+          repository: hiyan-khan/tokyo-food-globe
+          ref: 7916a35f1ec1ac4e1a867d085586cd9b6917b36d
+          path: acceptance-v02-7916a35
+      - name: Set up Node.js for the V0.2 acceptance build
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test and build the V0.2 acceptance revision
+        working-directory: acceptance-v02-7916a35
+        run: |
+          npm test
+          npm run data:validate
+          npm run data:build
+      - name: Add the V0.2 acceptance build under its public preview URL
+        run: |
+          set -euo pipefail
+          preview="_site/preview/v0.2-7916a35"
+          test ! -e "$preview"
+          mkdir "$preview"
+          cp -a acceptance-v02-7916a35/dist/. "$preview/"
+          test -s "$preview/index.html"
+          test -s "$preview/data/cities/tokyo/tokyo-2026-12-06-v02-review.json"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
