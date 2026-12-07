@@ -2,6 +2,7 @@
 
 - [Production site](https://hiyan1118.github.io/tokyofoodpassport.github.io/)
 - [Public V0.3 acceptance preview, continent passports](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.3-r1/)
+- [Public V0.2 r10 final acceptance preview](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.2-issue4-r10/)
 - [Public V0.2 acceptance preview, PR #7 content](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.2-pr7-r1/)
 - [Public V0.2 acceptance preview, Issue #4 revisions 8 and 9](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.2-issue4-r9/)
 - [Public V0.2 acceptance preview, Issue #4 revision 7](https://hiyan1118.github.io/tokyofoodpassport.github.io/preview/v0.2-issue4-r7/)
